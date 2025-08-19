@@ -1,0 +1,17 @@
+{
+    "build": [
+        {
+            "command": "sudo docker build -t glowman554/dnsupdater .",
+            "directory": "{{service}}"
+        }
+    ],
+    "containers": [
+        {
+            "name": "dnsupdater",
+            "image": "glowman554/dnsupdater",
+            "mounts": {
+                "{{base}}/data/dnsupdater/config.json": "/srv/config.json"
+            }
+        }
+    ]
+}
